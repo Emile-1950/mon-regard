@@ -5,53 +5,131 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🥨 Voyages - Bretagne - Page 3</title>
     <style>
-
-         @import url('https://fonts.googleapis.com/css2?family=Montez&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montez&display=swap');
      
-       .montez-regular {
-       font-family: "Montez", cursive;
-       font-weight: 400;
-       font-style: normal; }
+           .montez-regular {
+           font-family: "Montez", cursive;
+           font-weight: 400;
+           font-style: normal; }
 
+        body { 
+            font-family: "Montez", cursive; 
+            background: #1a1a1a; 
+            color: white; 
+            margin: 0; 
+            padding: 20px; 
+            margin-top: 20px; }
 
-        body { font-family: "Montez", cursive; background: #1a1a1a; color: white; margin: 0; padding: 20px; margin-top: 20px;}
-        .galerie { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1200px; margin: 40px auto; }
-        .photo-item { background: #222; padding: 10px; border-radius: 8px; border: 1px solid #7A4801; box-shadow: 0 4px 6px rgba(0,0,0,0.3); text-align: center; }
-        .photo-item img { width: 100%; height: 180px; object-fit: cover; object-position: center; border-radius: 4px; cursor: pointer; }
-        .bouton-retour { display: inline-block; text-decoration: none; color: #E1C9A8; font-weight: bold; }
-        .bouton-retour:hover { color: white; }
+        /* Grille de la galerie (3 rangées de 4 sur grand écran) */
+        .galerie { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px; 
+            max-width: 1200px; 
+            margin: 40px auto;  }
 
-    /* Style pour les petits boutons ronds de navigation */
-.nav-bouton-rond {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 65px;
-    height: 65px;
-    border-radius: 50%; /* Rend le bouton parfaitement rond */
-    background: linear-gradient(135deg, #a86b18, #613903); /* Ton dégradé marron/orange */
-    border: 2px solid #fbae41;
-    color: white !important;
-    text-decoration: none;
-    font-size: 20px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); /* La jolie ombre portée */
-    transition: all 0.3s ease; /* Pour une animation fluide */
-    cursor: pointer;
-    box-shadow: 0px 0px 10px 0px #d6cd9c; }
+        /* Conteneur de chaque vignette */
+        .photo-item { 
+            position: relative;
+            background: #222; 
+            padding: 10px; 
+            border-radius: 8px; 
+            border: 1px solid #7A4801; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
+            overflow: hidden; }
 
-/* Effet au survol de la souris */
-.nav-bouton-rond:hover {
-    transform: translateY(-3px); /* Le bouton se soulève légèrement */
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7); /* L'ombre devient plus intense */
-    background: linear-gradient(135deg, #c58224, #7a4801); /* Éclaircissement au survol */
-}
+        .photo-item img { 
+            display: block;
+            width: 100%; 
+            height: 180px; 
+            object-fit: cover; 
+            object-position: center; 
+            border-radius: 4px; 
+            cursor: pointer; }
 
-/* Conteneur pour aligner les deux boutons côte à côte */
-.conteneur-boutons-ronds {
-    display: flex;
-    gap: 40px;
-    justify-content: center;
-    margin-bottom: 20px; }
+        /* Légende au survol de la souris */
+        .legende-survol {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.75);
+            color: #fff;
+            font-size: 20px;
+            text-align: center;
+            padding: 4px 5px;
+            border-radius: 0 0 4px 4px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none; /* Permet de cliquer sur la photo pour zoomer */ }
+
+        .photo-item:hover .legende-survol {
+            opacity: 1; }
+
+        /* Boutons ronds de navigation en haut */
+        .conteneur-boutons-ronds {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-bottom: 20px; }
+
+        .nav-bouton-rond {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a86b18, #613903);
+            border: 2px solid #fbae41;
+            color: white !important;
+            text-decoration: none;
+            font-size: 20px;
+            box-shadow: 0px 0px 10px 0px #d6cd9c;
+            transition: all 0.3s ease;
+            cursor: pointer; }
+
+        .nav-bouton-rond:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7);
+            background: linear-gradient(135deg, #c58224, #7a4801); }
+
+        /* Pagination en bas */
+        .pagination {
+            grid-column: 1 / -1; 
+            width: 100%; 
+            text-align: center; 
+            margin: 40px auto; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 10px; }
+
+        .page-lien {
+            color: #E1C9A8; 
+            text-decoration: none; 
+            padding: 8px 14px; 
+            border: 1px solid #7A4801; 
+            border-radius: 5px; 
+            background: #111; }
+
+        .page-active {
+            color: white; 
+            text-decoration: none; 
+            padding: 8px 14px; 
+            border: 1px solid #7A4801; 
+            border-radius: 5px; 
+            background: linear-gradient(135deg, #a86b18, #613903); 
+            font-weight: bold; }
+
+        .page-desactive {
+            color: #666; 
+            text-decoration: none; 
+            padding: 8px 14px; 
+            border: 1px solid #442801; 
+            border-radius: 5px; 
+            background: #111; 
+            cursor: not-allowed; }
     </style>
 </head>
 <body>
