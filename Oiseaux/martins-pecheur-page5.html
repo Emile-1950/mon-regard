@@ -4,72 +4,134 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🦢 Mes observations - martins-pecheur - Page 1</title>
+   
     <style>
-
-    @import url('https://fonts.googleapis.com/css2?family=Montez&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montez&display=swap');
      
-.montez-regular {
-  font-family: "Montez", cursive;
-  font-weight: 400;
-  font-style: normal; }
+           .montez-regular {
+           font-family: "Montez", cursive;
+           font-weight: 400;
+           font-style: normal; }
 
+        body { 
+            font-family: "Montez", cursive; 
+            background: #1a1a1a; 
+            color: white; 
+            margin: 0; 
+            padding: 20px; 
+            margin-top: 20px; }
 
-       body { font-family: "Montez", cursive; background: #1a1a1a; color: white; margin: 0; padding: 20px; margin-top: 20px; }
-.galerie { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1200px; margin: 40px auto; }
+        /* Grille de la galerie (3 rangées de 4 sur grand écran) */
+        .galerie { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px; 
+            max-width: 1200px; 
+            margin: 40px auto;  }
 
-/* On crée la boîte qui va contenir l'image ET son texte ensemble */
-.galerie figure, .photo-item { background: #222; padding: 10px; border-radius: 8px; border: 1px solid #7A4801; box-shadow: 0 4px 6px rgba(0,0,0,0.3); text-align: center; margin: 0; display: flex; flex-direction: column; }
+        /* Conteneur de chaque vignette */
+        .photo-item { 
+            position: relative;
+            background: #222; 
+            padding: 10px; 
+            border-radius: 8px; 
+            border: 1px solid #7A4801; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
+            overflow: hidden; }
 
-/* L'image prend sa place nette à l'intérieur */
-.galerie img { width: 100%; height: 180px; object-fit: cover; object-position: center; border-radius: 4px; cursor: pointer; }
+        .photo-item img { 
+            display: block;
+            width: 100%; 
+            height: 180px; 
+            object-fit: cover; 
+            object-position: center; 
+            border-radius: 4px; 
+            cursor: pointer; }
 
-/* Le texte se place parfaitement en dessous */
-.galerie p, .galerie figcaption { color: white; text-align: center; margin-top: 10px; margin-bottom: 0; font-family: "Montez", cursive; font-size: 1.2rem; }
+        /* Légende au survol de la souris */
+        .legende-survol {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.75);
+            color: #fff;
+            font-size: 20px;
+            text-align: center;
+            padding: 4px 5px;
+            border-radius: 0 0 4px 4px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none; /* Permet de cliquer sur la photo pour zoomer */ }
 
-.bouton-retour { display: inline-block; padding: 10px; border-radius: 8px; border: 1px solid #7A4801; box-shadow: 0 4px 6px rgba(0,0,0,0.3); text-decoration: none; color: #E1C9A8; font-weight: bold; }
-.bouton-retour:hover { color: white; }
+        .photo-item:hover .legende-survol {
+            opacity: 1; }
 
+        /* Boutons ronds de navigation en haut */
+        .conteneur-boutons-ronds {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-bottom: 20px; }
 
+        .nav-bouton-rond {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a86b18, #613903);
+            border: 2px solid #fbae41;
+            color: white !important;
+            text-decoration: none;
+            font-size: 20px;
+            box-shadow: 0px 0px 10px 0px #d6cd9c;
+            transition: all 0.3s ease;
+            cursor: pointer; }
 
-    /* Style pour les petits boutons ronds de navigation */
-.nav-bouton-rond {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 65px;
-    height: 65px;
-    border-radius: 50%; /* Rend le bouton parfaitement rond */
-    background: linear-gradient(135deg, #a86b18, #613903); /* Ton dégradé marron/orange */
-    border: 2px solid #fbae41;
-    color: white !important;
-    text-decoration: none;
-    font-size: 20px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); /* La jolie ombre portée */
-    transition: all 0.3s ease; /* Pour une animation fluide */
-    cursor: pointer;
-    box-shadow: 0px 0px 10px 0px #d6cd9c; }
+        .nav-bouton-rond:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7);
+            background: linear-gradient(135deg, #c58224, #7a4801); }
 
-/* Effet au survol de la souris */
-.nav-bouton-rond:hover {
-    transform: translateY(-3px); /* Le bouton se soulève légèrement */
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7); /* L'ombre devient plus intense */
-    background: linear-gradient(135deg, #c58224, #7a4801); /* Éclaircissement au survol */
-}
+        /* Pagination en bas */
+        .pagination {
+            grid-column: 1 / -1; 
+            width: 100%; 
+            text-align: center; 
+            margin: 40px auto; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 10px; }
 
-/* Conteneur pour aligner les deux boutons côte à côte */
-.conteneur-boutons-ronds {
-    display: flex;
-    gap: 40px;
-    justify-content: center;
-    margin-bottom: 20px; }
+        .page-lien {
+            color: #E1C9A8; 
+            text-decoration: none; 
+            padding: 8px 14px; 
+            border: 1px solid #7A4801; 
+            border-radius: 5px; 
+            background: #111; }
 
-     /* 1. On donne la grande taille au titre principal */
-h1 { font-size: 42px; text-align: center;/* Ton titre sera bien grand */ }
+        .page-active {
+            color: white; 
+            text-decoration: none; 
+            padding: 8px 14px; 
+            border: 1px solid #7A4801; 
+            border-radius: 5px; 
+            background: linear-gradient(135deg, #a86b18, #613903); 
+            font-weight: bold; }
 
-/* 2. On dit au texte à l'intérieur du span d'être plus petit */
-h1 .info-clic { font-size: 20px !important; /* Le !important force le navigateur à accepter la taille plus petite */ }
-
- </style>
+        .page-desactive {
+            color: #666; 
+            text-decoration: none; 
+            padding: 8px 14px; 
+            border: 1px solid #442801; 
+            border-radius: 5px; 
+            background: #111; 
+            cursor: not-allowed; }
+    </style>
 </head>
 <body>
 
@@ -84,7 +146,10 @@ h1 .info-clic { font-size: 20px !important; /* Le !important force le navigateur
         <a href="../voyages/index.html" class="nav-bouton-rond" title="Retour aux destinations">✈️</a>
     </div>
 
-    <h1>Galerie des Passereaux ⚜️ <span class="info-clic">clic pour agrandir</span></h1>
+    <h1 style="text-align: center; color: white; margin-bottom: 30px;">
+    🕊️ Galerie des martins-pecheur
+    <span style="font-size: 20px; color: #E1C9A8; font-weight: normal; margin-left: 15px;">
+        (survolez pour la légende • cliquez pour agrandir) </span> </h1>
 
 <div class="galerie">
     
@@ -128,7 +193,7 @@ h1 .info-clic { font-size: 20px !important; /* Le !important force le navigateur
 
 </div>
 
-<script>
+     <script>
   // 1. On crée la boîte de zoom cachée en arrière-plan
   const popup = document.createElement('div');
   popup.style.cssText = "display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; justify-content:center; align-items:center; cursor:pointer;";
@@ -144,14 +209,11 @@ h1 .info-clic { font-size: 20px !important; /* Le !important force le navigateur
   popup.appendChild(boutonFermer);
   document.body.appendChild(popup);
 
-  // 2. On configure tes images de la galerie
+  // 2. On configure tes images de la galerie (légende au survol)
   document.querySelectorAll('.galerie img').forEach(img => {
-    const boite = document.createElement('div');
-    boite.style.cssText = "display: flex; flex-direction: column; align-items: center; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px;";
-    
-    const descText = img.getAttribute('alt') || "Photo de Provence";
-    const desc = document.createElement('p');
-    desc.style.cssText = "margin-top: 10px; font-weight: bold; color: #fff; font-size: 25px; text-align: center; margin-bottom: 0;";
+    const descText = img.getAttribute('alt') || "";
+    const desc = document.createElement('div');
+    desc.className = 'legende-survol';
     desc.textContent = descText;
     
     // On rend l'image cliquable pour ouvrir le zoom
@@ -161,9 +223,8 @@ h1 .info-clic { font-size: 20px !important; /* Le !important force le navigateur
       popup.style.display = "flex";
     });
     
-    img.parentNode.insertBefore(boite, img);
-    boite.appendChild(img);
-    boite.appendChild(desc);
+    // On place la légende par-dessus la photo
+    img.parentNode.appendChild(desc);
   });
 
   // 3. On ferme le zoom quand on clique sur le fond noir ou la croix
