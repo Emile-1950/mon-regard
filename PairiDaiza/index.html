@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎠 Parc Annimalier - PairiDaiza - Page 1</title>
+    
+     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montez&display=swap');
+     
+           .montez-regular {
+           font-family: "Montez", cursive;
+           font-weight: 400;
+           font-style: normal; }
+
+        body { 
+            font-family: "Montez", cursive; 
+            background: #1a1a1a; 
+            color: white; 
+            margin: 0; 
+            padding: 20px; 
+            margin-top: 20px; }
+
+        /* Grille de la galerie (3 rangées de 4 sur grand écran) */
+        .galerie { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px; 
+            max-width: 1200px; 
+            margin: 40px auto;  }
+
+        /* Conteneur de chaque vignette */
+        .photo-item { 
+            position: relative;
+            background: #222; 
+            padding: 10px; 
+            border-radius: 8px; 
+            border: 1px solid #7A4801; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
+            overflow: hidden; }
+
+        .photo-item img { 
+            display: block;
+            width: 100%; 
+            height: 180px; 
+            object-fit: cover; 
+            object-position: center; 
+            border-radius: 4px; 
+            cursor: pointer; }
+
+        /* Légende au survol de la souris */
+        .legende-survol {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.75);
+            color: #fff;
+            font-size: 20px;
+            text-align: center;
+            padding: 4px 5px;
+            border-radius: 0 0 4px 4px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none; /* Permet de cliquer sur la photo pour zoomer */ }
+
+        .photo-item:hover .legende-survol {
+            opacity: 1; }
+
+        /* Boutons ronds de navigation en haut */
+        .conteneur-boutons-ronds {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-bottom: 20px; }
+
+        .nav-bouton-rond {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a86b18, #613903);
+            border: 2px solid #fbae41;
+            color: white !important;
+            text-decoration: none;
+            font-size: 20px;
+            box-shadow: 0px 0px 10px 0px #d6cd9c;
+            transition: all 0.3s ease;
+            cursor: pointer; }
+
+        .nav-bouton-rond:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7);
+            background: linear-gradient(135deg, #c58224, #7a4801); }
+
+        /* Pagination en bas */
+        .pagination {
+            grid-column: 1 / -1; 
+            width: 100%; 
+            text-align: center; 
+            margin: 40px auto; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 10px; }
+
+        .page-lien {
+            color: #E1C9A8; 
+            text-decoration: none; 
+            padding: 8px 14px; 
+            border: 1px solid #7A4801; 
+            border-radius: 5px; 
+            background: #111; }
+
+        .page-active {
+            color: white; 
+            text-decoration: none; 
+            padding: 8px 14px; 
+            border: 1px solid #7A4801; 
+            border-radius: 5px; 
+            background: linear-gradient(135deg, #a86b18, #613903); 
+            font-weight: bold; }
+
+        .page-desactive {
+            color: #666; 
+            text-decoration: none; 
+            padding: 8px 14px; 
+            border: 1px solid #442801; 
+            border-radius: 5px; 
+            background: #111; 
+            cursor: not-allowed; }
+    </style>
+
+
+<link rel="stylesheet" href="../style-general.css">
+
+</head>
+<body>
+     
+        <div class="conteneur-boutons-ronds" style="grid-column: 1 / -1;">
+            <!-- Bouton 1 : Retour à l'accueil général -->
+            <a href="../index.html" class="nav-bouton-rond" title="Retour à l'accueil général">🏠</a>   
+            <!-- Bouton 2 : Livre d'or (Avis) -->
+            <a href="../commentaires.html" class="nav-bouton-rond" title="Livre d'or" style="font-size: 13px; font-weight: bold;"> ✍️</a>
+            <!-- Bouton 3 : Retour aux destinations (Voyages) -->
+            <a href="../voyages/index.html" class="nav-bouton-rond" title="Retour aux destinations">✈️</a>
+        </div>
+
+
+         <h1 style="text-align: center; color: white; margin-bottom: 30px;">
+    🎠 PairiDaiza
+    <span style="font-size: 20px; color: #E1C9A8; font-weight: normal; margin-left: 15px;">
+        (survolez pour la légende • cliquez pour agrandir) </span> </h1>
+
+             
+    <div class="galerie">
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/PairiDaiza/Traite%CC%81es/%20.jpeg" loading="lazy" alt="tigre blanc"></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/PairiDaiza/Traite%CC%81es/%20DSC07420-topaz-denoise-sharpen-upscale-2x.jpeg" loading="lazy" alt="lionne"></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/PairiDaiza/Traite%CC%81es/%20DSC07880-topaz-denoise-sharpen-upscale-1.7x.jpeg" loading="lazy" alt="orang-outan de Sumatra"></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/PairiDaiza/Traite%CC%81es/DSC07213-topaz-denoise-sharpen-upscale-1.5x.jpeg" loading="lazy" alt="loutre cendrée"></div>
+
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/PairiDaiza/Traite%CC%81es/DSC07221.jpeg" loading="lazy" alt="cigognes blanche"></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/PairiDaiza/Traite%CC%81es/DSC07255.jpeg" loading="lazy" alt="éléphant d'Asie"></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/PairiDaiza/Traite%CC%81es/DSC07277-topaz-denoise-sharpen-lighting-upscale-1.5x.jpeg" loading="lazy" alt="zèbres"></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/PairiDaiza/Traite%CC%81es/DSC07377-topaz-denoise-sharpen-upscale-2x.jpeg" loading="lazy" alt="lion"></div>
+
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/PairiDaiza/Traite%CC%81es/DSC07403.jpeg" loading="lazy" alt="girafe"></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/PairiDaiza/Traite%CC%81es/DSC07446.jpeg" loading="lazy" alt="rhinocéros"></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/PairiDaiza/Traite%CC%81es/DSC07464.jpeg" loading="lazy" alt="loutres"></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/PairiDaiza/Traite%CC%81es/DSC07454-topaz-denoise-sharpen-upscale-1.7x.jpeg" loading="lazy" alt="gorille des plaines de l'Ouest"></div>
+    </div>
+
+
+        <!-- La barre de pagination d'Émile calée sur la structure du dossier -->
+        <div style="grid-column: 1 / -1; width: 100%; text-align: center; margin: 40px auto; display: flex; justify-content: center; align-items: center; gap: 10px;">
+            <a href="index.html" style="color: #666; text-decoration: none; padding: 8px 14px; border: 1px solid #7A4801; border-radius: 5px; background: #111;">&laquo;</a>
+            <a href="index.html" style="color: white; text-decoration: none; padding: 8px 14px; border: 1px solid #7A4801; border-radius: 5px; background: linear-gradient(135deg, #a86b18, #613903); font-weight: bold;">1</a>
+            <a href="fleurs-page2.html" style="color: #E1C9A8; text-decoration: none; padding: 8px 14px; border: 1px solid #7A4801; border-radius: 5px; background: #111;">2</a>
+            <a href="fleurs-page3.html" style="color: #E1C9A8; text-decoration: none; padding: 8px 14px; border: 1px solid #7A4801; border-radius: 5px; background: #111;">3</a>
+            <a href="fleurs-page4.html" style="color: #E1C9A8; text-decoration: none; padding: 8px 14px; border: 1px solid #7A4801; border-radius: 5px; background: #111;">4</a>
+            <a href="fleurs-page5.html" style="color: #E1C9A8; text-decoration: none; padding: 8px 14px; border: 1px solid #7A4801; border-radius: 5px; background: #111;">5</a>
+            <a href="fleurs-page6.html" style="color: #E1C9A8; text-decoration: none; padding: 8px 14px; border: 1px solid #7A4801; border-radius: 5px; background: #111;">6</a>
+            <a href="fleurs-page2.html" style="color: #E1C9A8; text-decoration: none; padding: 8px 14px; border: 1px solid #7A4801; border-radius: 5px; background: #111;">&raquo;</a>
+        </div>
+
+ <script>
+  // 1. On crée la boîte de zoom cachée en arrière-plan
+  const popup = document.createElement('div');
+  popup.style.cssText = "display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; justify-content:center; align-items:center; cursor:pointer;";
+  
+  const popupImg = document.createElement('img');
+  popupImg.style.cssText = "max-width:90%; max-height:85%; border-radius:8px; box-shadow:0 0 20px rgba(0,0,0,0.5); object-fit:contain;";
+  
+  const boutonFermer = document.createElement('span');
+  boutonFermer.textContent = "✕";
+  boutonFermer.style.cssText = "position:absolute; top:20px; right:30px; color:#fff; font-size:30px; font-weight:bold;";
+  
+  popup.appendChild(popupImg);
+  popup.appendChild(boutonFermer);
+  document.body.appendChild(popup);
+
+  // 2. On configure tes images de la galerie (légende au survol)
+  document.querySelectorAll('.galerie img').forEach(img => {
+    const descText = img.getAttribute('alt') || "";
+    const desc = document.createElement('div');
+    desc.className = 'legende-survol';
+    desc.textContent = descText;
+    
+    // On rend l'image cliquable pour ouvrir le zoom
+    img.style.cursor = "pointer";
+    img.addEventListener('click', () => {
+      popupImg.src = img.src;
+      popup.style.display = "flex";
+    });
+    
+    // On place la légende par-dessus la photo
+    img.parentNode.appendChild(desc);
+  });
+
+  // 3. On ferme le zoom quand on clique sur le fond noir ou la croix
+  popup.addEventListener('click', () => {
+    popup.style.display = "none";
+  });
+</script>
+    <script src="https://unpkg.com"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
