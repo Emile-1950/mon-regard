@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎠 Parc Animalier - PairiDaiza - Page 1</title>
+    
+     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montez&display=swap');
+     
+           .montez-regular {
+           font-family: "Montez", cursive;
+           font-weight: 400;
+           font-style: normal; }
+
+        body { 
+            font-family: "Montez", cursive; 
+            background: #1a1a1a; 
+            color: white; 
+            margin: 0; 
+            padding: 20px; 
+            margin-top: 20px; }
+
+        /* Grille de la galerie (3 rangées de 4 sur grand écran) */
+        .galerie { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px; 
+            max-width: 1200px; 
+            margin: 40px auto;  }
+
+        /* Conteneur de chaque vignette */
+        .photo-item { 
+            position: relative;
+            background: #222; 
+            padding: 10px; 
+            border-radius: 8px; 
+            border: 1px solid #7A4801; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
+            overflow: hidden; }
+
+        .photo-item img { 
+            display: block;
+            width: 100%; 
+            height: 180px; 
+            object-fit: cover; 
+            object-position: center; 
+            border-radius: 4px; 
+            cursor: pointer; }
+
+        /* Légende au survol de la souris */
+        .legende-survol {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.75);
+            color: #fff;
+            font-size: 20px;
+            text-align: center;
+            padding: 4px 5px;
+            border-radius: 0 0 4px 4px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none; /* Permet de cliquer sur la photo pour zoomer */ }
+
+        .photo-item:hover .legende-survol {
+            opacity: 1; }
+
+        /* Boutons ronds de navigation en haut */
+        .conteneur-boutons-ronds {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-bottom: 20px; }
+
+        .nav-bouton-rond {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a86b18, #613903);
+            border: 2px solid #fbae41;
+            color: white !important;
+            text-decoration: none;
+            font-size: 20px;
+            box-shadow: 0px 0px 10px 0px #d6cd9c;
+            transition: all 0.3s ease;
+            cursor: pointer; }
+
+        .nav-bouton-rond:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7);
+            background: linear-gradient(135deg, #c58224, #7a4801); }
+
+        /* Pagination en bas */
+        .pagination {
+            grid-column: 1 / -1; 
+            width: 100%; 
+            text-align: center; 
+            margin: 40px auto; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 10px; }
+
+        .page-lien {
+            color: #E1C9A8; 
+            text-decoration: none; 
+            padding: 8px 14px; 
+            border: 1px solid #7A4801; 
+            border-radius: 5px; 
+            background: #111; }
+
+        .page-active {
+            color: white; 
+            text-decoration: none; 
+            padding: 8px 14px; 
+            border: 1px solid #7A4801; 
+            border-radius: 5px; 
+            background: linear-gradient(135deg, #a86b18, #613903); 
+            font-weight: bold; }
+
+        .page-desactive {
+            color: #666; 
+            text-decoration: none; 
+            padding: 8px 14px; 
+            border: 1px solid #442801; 
+            border-radius: 5px; 
+            background: #111; 
+            cursor: not-allowed; }
+    </style>
+</head>
+<body>
+     
+        <div class="conteneur-boutons-ronds" style="grid-column: 1 / -1;">
+            <!-- Bouton 1 : Retour à l'accueil général -->
+            <a href="../index.html" class="nav-bouton-rond" title="Retour à l'accueil général">🏠</a>   
+            <!-- Bouton 2 : Livre d'or (Avis) -->
+            <a href="../commentaires.html" class="nav-bouton-rond" title="Livre d'or" style="font-size: 13px; font-weight: bold;"> ✍️</a>
+            <!-- Bouton 3 : Retour aux destinations (Voyages) -->
+            <a href="../voyages/index.html" class="nav-bouton-rond" title="Retour aux destinations">✈️</a>
+        </div>
+
+
+         <h1 style="text-align: center; color: white; margin-bottom: 30px;">
+    🎠 PairiDaiza
+    <span style="font-size: 20px; color: #E1C9A8; font-weight: normal; margin-left: 15px;">
+        (survolez pour la légende • cliquez pour agrandir) </span> </h1>
+
+<div class="galerie">
+    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC08492-topaz-denoise-sharpen-lighting-color.jpeg" loading="lazy" alt="mouche à damier (Sarcophaga)"></div>
+    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC08468-topaz-denoise-sharpen-lighting-color.jpeg" loading="lazy" alt="trèfle rougeâtre (Trifolium rubens)"></div>
+    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC08478-topaz-denoise-sharpen-lighting-color-upscale-1.5x.jpeg" loading="lazy" alt="argiope frelon (Argiope bruennichi)"></div>
+    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC08481-topaz-sharpen-denoise-lighting-color-upscale-1.5x.jpeg" loading="lazy" alt=" millepertuis (genre Hypericum)"></div>
+
+    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC08489-topaz-sharpen-denoise-lighting-color-upscale-1.5x.jpeg" loading="lazy" alt="mauve musquée (Malva moschata)"></div>
+    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC09472-Modifier.jpeg" loading="lazy" alt="épeire carrée (Araneus quadratus)"></div>
+    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC09008-Modifier.jpeg" loading="lazy" alt="coccinelle à sept points (Coccinella septempunctata)"></div>
+    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC08985-Modifier.jpeg" loading="lazy" alt="épeire carrée"></div>
+
+    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC06378_DxO.jpeg" loading="lazy" alt="coccinelle asiatique (Harmonia axyridis)"></div>
+    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC04891.jpeg" loading="lazy" alt="syrphe ceinturé (Episyrphus balteatus)"></div>
+    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC05526.jpeg" loading="lazy" alt="grande sauterelle verte femelle (Tettigonia viridissima)"></div>
+    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC05542.jpeg" loading="lazy" alt="syrphe ceinturé"></div>
+</div>
+   
+
+
+        <!-- La barre de pagination d'Émile calée sur la structure du dossier -->
+        <div style="grid-column: 1 / -1; width: 100%; text-align: center; margin: 40px auto; display: flex; justify-content: center; align-items: center; gap: 10px;">
+            <a href="index.html" style="color: #666; text-decoration: none; padding: 8px 14px; border: 1px solid #7A4801; border-radius: 5px; background: #111;">&laquo;</a>
+            <a href="index.html" style="color: white; text-decoration: none; padding: 8px 14px; border: 1px solid #7A4801; border-radius: 5px; background: linear-gradient(135deg, #a86b18, #613903); font-weight: bold;">1</a>
+            <a href="PairiDaiza-page2.html" style="color: #E1C9A8; text-decoration: none; padding: 8px 14px; border: 1px solid #7A4801; border-radius: 5px; background: #111;">2</a>
+            <a href="PairiDaiza-page3.html" style="color: #E1C9A8; text-decoration: none; padding: 8px 14px; border: 1px solid #7A4801; border-radius: 5px; background: #111;">3</a>
+            <a href="PairiDaiza-page4.html" style="color: #E1C9A8; text-decoration: none; padding: 8px 14px; border: 1px solid #7A4801; border-radius: 5px; background: #111;">4</a>
+            <a href="PairiDaiza-page5.html" style="color: #E1C9A8; text-decoration: none; padding: 8px 14px; border: 1px solid #7A4801; border-radius: 5px; background: #111;">5</a>
+            <a href="PairiDaiza-page6.html" style="color: #E1C9A8; text-decoration: none; padding: 8px 14px; border: 1px solid #7A4801; border-radius: 5px; background: #111;">6</a>
+            <a href="PairiDaiza-page2.html" style="color: #E1C9A8; text-decoration: none; padding: 8px 14px; border: 1px solid #7A4801; border-radius: 5px; background: #111;">&raquo;</a>
+        </div>
+
+     <!-- Appel du fichier externe zoom.js (gère le survol, le zoom, les flèches et le clavier) -->
+    <script src="../zoom.js"></script>
+
+    <!-- Vos scripts Lucide conservés -->
+    <script src="https://unpkg.com"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
