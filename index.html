@@ -114,13 +114,19 @@ body {
 /* 3. LE MESSAGE DE NOTATION TOUT EN BAS */
 .footer-text {
     font-family: "Montez", cursive !important;
-    font-size: 33px !important; 
+    font-size: 32px !important; 
     font-weight: 800;
     color: #fff !important;
-    text-align: center;
-    margin-top: 10px;
-    margin-bottom: 5px;
-    width: 100%; }
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    margin: 15px auto 5px auto;
+    padding: 6px 25px;
+    background: #222;
+    border: 1px solid #7A4801;
+    border-radius: 8px;
+    box-shadow: 0 0 12px rgba(214, 205, 156, 0.3); }
 
 /* Reste de tes styles de page (Galerie, Lightbox, etc.) */
 .gallery-view { width: 90%; max-width: 1200px; display: none; flex-direction: column; align-items: center; margin-bottom: 40px; }
