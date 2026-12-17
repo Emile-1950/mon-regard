@@ -2,50 +2,195 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Voyage à Dubrovnik - Mon Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🇭🇷 Voyages - Dubrovnik - Page 1</title>
     <style>
-        body { background-color: #121212; color: white; font-family: sans-serif; padding: 20px; }
-        .galerie { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 20px; }
-        .galerie img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; }
-        .photo-item { display: flex; flex-direction: column; align-items: center; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; }
-        .description { margin-top: 10px; font-weight: bold; color: #fff; font-size: 14px; text-align: center; }
+        @import url('https://fonts.googleapis.com/css2?family=Montez&display=swap');
+     
+        .montez-regular {
+            font-family: "Montez", cursive;
+            font-weight: 400;
+            font-style: normal; 
+        }
+
+        body { 
+            font-family: "Montez", cursive; 
+            background: #1a1a1a; 
+            color: white; 
+            margin: 0; 
+            padding: 20px; 
+            margin-top: 20px; 
+        }
+
+        /* Grille de la galerie (3 rangées de 4 sur grand écran) */
+        .galerie { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px; 
+            max-width: 1200px; 
+            margin: 40px auto;  
+        }
+
+        /* Conteneur de chaque vignette */
+        .photo-item { 
+            position: relative;
+            background: #222; 
+            padding: 10px; 
+            border-radius: 8px; 
+            border: 1px solid #7A4801; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
+            overflow: hidden; 
+        }
+
+        .photo-item img { 
+            display: block;
+            width: 100%; 
+            height: 180px; 
+            object-fit: cover; 
+            object-position: center; 
+            border-radius: 4px; 
+            cursor: pointer; 
+        }
+
+        /* Légende au survol de la souris */
+        .legende-survol {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.75);
+            color: #fff;
+            font-size: 20px;
+            text-align: center;
+            padding: 4px 5px;
+            border-radius: 0 0 4px 4px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none; 
+        }
+
+        .photo-item:hover .legende-survol {
+            opacity: 1; 
+        }
+
+        /* Boutons ronds de navigation en haut */
+        .conteneur-boutons-ronds {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-bottom: 20px; 
+        }
+
+        .nav-bouton-rond {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a86b18, #613903);
+            border: 2px solid #fbae41;
+            color: white !important;
+            text-decoration: none;
+            font-size: 20px;
+            box-shadow: 0px 0px 10px 0px #d6cd9c;
+            transition: all 0.3s ease;
+            cursor: pointer; 
+        }
+
+        .nav-bouton-rond:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7);
+            background: linear-gradient(135deg, #c58224, #7a4801); 
+        }
+
+        /* Pagination en bas */
+        .pagination {
+            grid-column: 1 / -1; 
+            width: 100%; 
+            text-align: center; 
+            margin: 40px auto; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 10px; 
+        }
+
+        .page-lien {
+            color: #E1C9A8; 
+            text-decoration: none; 
+            padding: 8px 14px; 
+            border: 1px solid #7A4801; 
+            border-radius: 5px; 
+            background: #111; 
+        }
+
+        .page-active {
+            color: white; 
+            text-decoration: none; 
+            padding: 8px 14px; 
+            border: 1px solid #7A4801; 
+            border-radius: 5px; 
+            background: linear-gradient(135deg, #a86b18, #613903); 
+            font-weight: bold; 
+        }
+
+        .page-desactive {
+            color: #666; 
+            text-decoration: none; 
+            padding: 8px 14px; 
+            border: 1px solid #442801; 
+            border-radius: 5px; 
+            background: #111; 
+            cursor: not-allowed; 
+        }
     </style>
 </head>
 <body>
 
-    <h1>🇭🇷 Voyage à Dubrovnik</h1>
-    
-    <div class="galerie">
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_1_ICI.jpg" alt="📸 Description de la photo 1"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_2_ICI.jpg" alt="📸 Description de la photo 2"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_3_ICI.jpg" alt="📸 Description de la photo 3"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_4_ICI.jpg" alt="📸 Description de la photo 4"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_5_ICI.jpg" alt="📸 Description de la photo 5"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_6_ICI.jpg" alt="📸 Description de la photo 6"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_7_ICI.jpg" alt="📸 Description de la photo 7"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_8_ICI.jpg" alt="📸 Description de la photo 8"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_9_ICI.jpg" alt="📸 Description de la photo 9"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_10_ICI.jpg" alt="📸 Description de la photo 10"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_1_ICI.jpg" alt="📸 Description de la photo 1"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_2_ICI.jpg" alt="📸 Description de la photo 2"></div>
+    <div class="conteneur-boutons-ronds">
+        <a href="../index.html" class="nav-bouton-rond" title="Retour à l'accueil général">🏠</a>
+        <a href="../commentaires.html" class="nav-bouton-rond" title="Livre d'or" style="font-size: 13px; font-weight: bold;">✍️</a>
+        <a href="../voyages/index.html" class="nav-bouton-rond" title="Retour aux destinations">✈️</a>
     </div>
-    <script>
-        // Ton système de zoom automatique magique qui fonctionne tout seul !
-        const popup = document.createElement('div');
-        popup.style.cssText = "display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; justify-content:center; align-items:center; cursor:pointer;";
-        const popupImg = document.createElement('img');
-        popupImg.style.cssText = "max-width:90%; max-height:85%; border-radius:8px; object-fit:contain;";
-        popup.appendChild(popupImg);
-        document.body.appendChild(popup);
 
-        document.querySelectorAll('.galerie img').forEach(img => {
-            img.style.cursor = "pointer";
-            img.addEventListener('click', () => {
-                popupImg.src = img.src;
-                popup.style.display = "flex";
-            });
-        });
-        popup.addEventListener('click', () => popup.style.display = "none");
-    </script>
+    <h1 style="text-align: center; color: white; margin-bottom: 30px;">
+        🇭🇷 Voyage à Dubrovnik, la vielle ville. 
+        <span style="font-size: 20px; color: #E1C9A8; font-weight: normal; margin-left: 15px;">
+            (survolez pour la légende • cliquez pour agrandir)
+        </span>
+    </h1>
+
+    <div class="galerie">    
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Croatie%20Dubrovnik/%20header.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Croatie%20Dubrovnik/2024-09-04%2011-25-01.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Croatie%20Dubrovnik/DSC06150.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Croatie%20Dubrovnik/DSC06151.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Croatie%20Dubrovnik/DSC06159-Modifier.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Croatie%20Dubrovnik/DSC06154.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Croatie%20Dubrovnik/DSC06204.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Croatie%20Dubrovnik/DSC06193.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Croatie%20Dubrovnik/DSC06210.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Croatie%20Dubrovnik/DSC06198-Modifier.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Croatie%20Dubrovnik/DSC06279.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Croatie%20Dubrovnik/DSC06280.jpeg" loading="lazy" alt=""></div>
+
+        <div class="pagination">  
+            <a class="page-desactive">&laquo;</a>
+            <a href="dubrovnik.html" class="page-active">1</a>
+            <a href="dubrovnik-page2.html" class="page-lien">2</a>
+            <a href="dubrovnik-page3.html" class="page-lien">3</a>
+            <a href="dubrovnik-page4.html" class="page-lien">4</a>
+            <a href="dubrovnik-page5.html" class="page-lien">5</a>
+            <a href="dubrovnik-page6.html" class="page-lien">6</a>
+            <a href="dubrovnik-page7.html" class="page-lien">7</a>
+            <a href="dubrovnik-page8.html" class="page-lien">8</a>
+            <a href="dubrovnik-page2.html" class="page-lien">&raquo;</a>
+        </div>
+    </div>
+
+    <script src="../zoom.js"></script>
+    <script src="https://unpkg.com"></script>
+    <script>lucide.createIcons();</script>
 </body>
 </html>
