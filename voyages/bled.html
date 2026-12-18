@@ -1,94 +1,180 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr">a
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🐛 Mon Herbier - Insectes - Page 1</title>
+    <title>🇭🇷 Voyages - Croatie - Page 1</title>
     <style>
-        body { font-family: sans-serif; background: #1a1a1a; color: white; margin: 0; padding: 20px; margin-top: 20px;}
-        .galerie { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1200px; margin: 40px auto; }
-        .photo-item { background: #222; padding: 10px; border-radius: 8px; border: 1px solid #7A4801; box-shadow: 0 4px 6px rgba(0,0,0,0.3); text-align: center; }
-        .photo-item img { width: 100%; height: 180px; object-fit: cover; object-position: center; border-radius: 4px; cursor: pointer; }
-        .bouton-retour { display: inline-block; text-decoration: none; color: #E1C9A8; font-weight: bold; }
-        .bouton-retour:hover { color: white; }
+        @import url('https://fonts.googleapis.com/css2?family=Montez&display=swap');
+     
+           .montez-regular {
+           font-family: "Montez", cursive;
+           font-weight: 400;
+           font-style: normal; }
 
-    /* Style pour les petits boutons ronds de navigation */
-.nav-bouton-rond {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 65px;
-    height: 65px;
-    border-radius: 50%; /* Rend le bouton parfaitement rond */
-    background: linear-gradient(135deg, #a86b18, #613903); /* Ton dégradé marron/orange */
-    border: 2px solid #fbae41;
-    color: white !important;
-    text-decoration: none;
-    font-size: 20px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); /* La jolie ombre portée */
-    transition: all 0.3s ease; /* Pour une animation fluide */
-    cursor: pointer;
-    box-shadow: 0px 0px 10px 0px #d6cd9c; 
-    margin-top: 20px ;}
+        body { 
+            font-family: "Montez", cursive; 
+            background: #1a1a1a; 
+            color: white; 
+            margin: 0; 
+            padding: 20px; 
+            margin-top: 20px; }
 
-/* Effet au survol de la souris */
-.nav-bouton-rond:hover {
-    transform: translateY(-3px); /* Le bouton se soulève légèrement */
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7); /* L'ombre devient plus intense */
-    background: linear-gradient(135deg, #c58224, #7a4801); /* Éclaircissement au survol */
-}
+        /* Grille de la galerie (3 rangées de 4 sur grand écran) */
+        .galerie { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px; 
+            max-width: 1200px; 
+            margin: 40px auto;  }
 
-/* Conteneur pour aligner les deux boutons côte à côte */
-.conteneur-boutons-ronds {
-    display: flex;
-    gap: 40px;
-    justify-content: center;
-    margin-bottom: 20px; }
+        /* Conteneur de chaque vignette */
+        .photo-item { 
+            position: relative;
+            background: #222; 
+            padding: 10px; 
+            border-radius: 8px; 
+            border: 1px solid #7A4801; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
+            overflow: hidden; }
+
+        .photo-item img { 
+            display: block;
+            width: 100%; 
+            height: 180px; 
+            object-fit: cover; 
+            object-position: center; 
+            border-radius: 4px; 
+            cursor: pointer; }
+
+        /* Légende au survol de la souris */
+        .legende-survol {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.75);
+            color: #fff;
+            font-size: 20px;
+            text-align: center;
+            padding: 4px 5px;
+            border-radius: 0 0 4px 4px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none; /* Permet de cliquer sur la photo pour zoomer */ }
+
+        .photo-item:hover .legende-survol {
+            opacity: 1; }
+
+        /* Boutons ronds de navigation en haut */
+        .conteneur-boutons-ronds {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-bottom: 20px; }
+
+        .nav-bouton-rond {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a86b18, #613903);
+            border: 2px solid #fbae41;
+            color: white !important;
+            text-decoration: none;
+            font-size: 20px;
+            box-shadow: 0px 0px 10px 0px #d6cd9c;
+            transition: all 0.3s ease;
+            cursor: pointer; }
+
+        .nav-bouton-rond:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7);
+            background: linear-gradient(135deg, #c58224, #7a4801); }
+
+        /* Pagination en bas */
+        .pagination {
+            grid-column: 1 / -1; 
+            width: 100%; 
+            text-align: center; 
+            margin: 40px auto; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 10px; }
+
+        .page-lien {
+            color: #E1C9A8; 
+            text-decoration: none; 
+            padding: 8px 14px; 
+            border: 1px solid #7A4801; 
+            border-radius: 5px; 
+            background: #111; }
+
+        .page-active {
+            color: white; 
+            text-decoration: none; 
+            padding: 8px 14px; 
+            border: 1px solid #7A4801; 
+            border-radius: 5px; 
+            background: linear-gradient(135deg, #a86b18, #613903); 
+            font-weight: bold; }
+
+        .page-desactive {
+            color: #666; 
+            text-decoration: none; 
+            padding: 8px 14px; 
+            border: 1px solid #442801; 
+            border-radius: 5px; 
+            background: #111; 
+            cursor: not-allowed; }
     </style>
 </head>
 <body>
 
     <div class="conteneur-boutons-ronds">
         <a href="../index.html" class="nav-bouton-rond" title="Retour à l'accueil général">🏠</a>
-        
         <a href="../commentaires.html" class="nav-bouton-rond" title="Livre d'or" style="font-size: 13px; font-weight: bold;">✍️</a>
-        
         <a href="../voyages/index.html" class="nav-bouton-rond" title="Retour aux destinations">✈️</a>
     </div>
 
-     <h1 style="grid-column: 1 / -1; width: 100%; text-align: center; color: white; margin-bottom: 30px;">🌞 🇸🇮 Voyage à Bled</h1>
-    
-    <div class="galerie">
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_1_ICI.jpg" alt="📸 Description de la photo 1"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_2_ICI.jpg" alt="📸 Description de la photo 2"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_3_ICI.jpg" alt="📸 Description de la photo 3"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_4_ICI.jpg" alt="📸 Description de la photo 4"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_5_ICI.jpg" alt="📸 Description de la photo 5"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_6_ICI.jpg" alt="📸 Description de la photo 6"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_7_ICI.jpg" alt="📸 Description de la photo 7"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_8_ICI.jpg" alt="📸 Description de la photo 8"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_9_ICI.jpg" alt="📸 Description de la photo 9"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_10_ICI.jpg" alt="📸 Description de la photo 10"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_1_ICI.jpg" alt="📸 Description de la photo 1"></div>
-       <div class="photo-item"><img src="METS_TON_LIEN_PCLOUD_2_ICI.jpg" alt="📸 Description de la photo 2"></div>
-    </div>
-    <script>
-        // Ton système de zoom automatique magique qui fonctionne tout seul !
-        const popup = document.createElement('div');
-        popup.style.cssText = "display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; justify-content:center; align-items:center; cursor:pointer;";
-        const popupImg = document.createElement('img');
-        popupImg.style.cssText = "max-width:90%; max-height:85%; border-radius:8px; object-fit:contain;";
-        popup.appendChild(popupImg);
-        document.body.appendChild(popup);
+    <h1 style="text-align: center; color: white; margin-bottom: 30px;">
+    ☀️ Voyage en Croatie (Bled) 
+    <span style="font-size: 20px; color: #E1C9A8; font-weight: normal; margin-left: 15px;">
+        (survolez pour la légende • cliquez pour agrandir) </span> </h1>
 
-        document.querySelectorAll('.galerie img').forEach(img => {
-            img.style.cursor = "pointer";
-            img.addEventListener('click', () => {
-                popupImg.src = img.src;
-                popup.style.display = "flex";
-            });
-        });
-        popup.addEventListener('click', () => popup.style.display = "none");
-    </script>
+    <div class="galerie">    
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Slove%CC%81nie%20/Bled/DSC02831.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Slove%CC%81nie%20/Bled/DSC02851.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Slove%CC%81nie%20/Bled/DSC02853.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Slove%CC%81nie%20/Bled/DSC02856%202.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Slove%CC%81nie%20/Bled/DSC02861.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Slove%CC%81nie%20/Bled/DSC02865.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Slove%CC%81nie%20/Bled/DSC02866.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Slove%CC%81nie%20/Bled/DSC02882.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Slove%CC%81nie%20/Bled/DSC02888.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Slove%CC%81nie%20/Bled/DSC02994.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Slove%CC%81nie%20/Bled/DSC03020-Modifier.jpeg" loading="lazy" alt=""></div>
+        <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Slove%CC%81nie%20/Bled/Eglise%20de%20Jamnik.jpeg" loading="lazy" alt=""></div>
+
+        <div class="pagination">  
+            <a class="page-desactive">&laquo;</a>
+            <a href="bled.html" class="page-active">1</a>
+            <a href="bled-page2.html" class="page-lien">2</a>
+            <a href="bled-page3.html" class="page-lien">3</a>
+            <a href="bled-page4.html" class="page-lien">4</a>
+            <a href="bled-page5.html" class="page-lien">5</a>
+            <a href="bled-page6.html" class="page-lien">6</a>
+            <a href="bled-page2.html" class="page-lien">&raquo;</a>
+        </div>
+
+        <!-- Appel du fichier externe zoom.js (1 niveau) -->
+    <script src="../zoom.js"></script>
+
+    <!-- Vos scripts Lucide avec l'adresse complète -->
+    <script src="https://unpkg.com"></script>
+    <script>lucide.createIcons();</script>
 </body>
 </html>
