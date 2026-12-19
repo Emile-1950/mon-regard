@@ -1,0 +1,10 @@
+{
+    "explorer.fileNesting.enabled": true,
+    "explorer.fileNesting.patterns": {
+        "*.html": "${capture}-page*.html"
+    },
+    "editor.minimap.enabled": false,
+    "editor.hover.enabled": false,
+    "editor.wordWrap": "on",
+    "breadcrumbs.enabled": false
+}
