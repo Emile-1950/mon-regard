@@ -2,177 +2,65 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> 🪰 Photos-Macros - Page 1</title>
-    
-     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montez&display=swap');
+    <title>Menu - Photos-Macros</title>
+
+    <style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Montez&display=swap');
      
-           .montez-regular {
-           font-family: "Montez", cursive;
-           font-weight: 400;
-           font-style: normal; }
+.montez-regular {
+  font-family: "Montez", cursive;
+  font-weight: 400;
+  font-style: normal; }
 
-        body { 
-            font-family: "Montez", cursive; 
-            background: #1a1a1a; 
-            color: white; 
-            margin: 0; 
-            padding: 20px; 
-            margin-top: 20px; }
-
-        /* Grille de la galerie (3 rangées de 4 sur grand écran) */
-        .galerie { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
-            gap: 20px; 
-            max-width: 1200px; 
-            margin: 40px auto;  }
-
-        /* Conteneur de chaque vignette */
-        .photo-item { 
-            position: relative;
-            background: #222; 
-            padding: 10px; 
-            border-radius: 8px; 
-            border: 1px solid #7A4801; 
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3); 
-            overflow: hidden; }
-
-        .photo-item img { 
-            display: block;
-            width: 100%; 
-            height: 180px; 
-            object-fit: cover; 
-            object-position: center; 
-            border-radius: 4px; 
-            cursor: pointer; }
-
-        /* Légende au survol de la souris */
-        .legende-survol {
-            position: absolute;
-            bottom: 10px;
-            left: 10px;
-            right: 10px;
-            background: rgba(0, 0, 0, 0.75);
-            color: #fff;
-            font-size: 20px;
-            text-align: center;
-            padding: 4px 5px;
-            border-radius: 0 0 4px 4px;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            pointer-events: none; /* Permet de cliquer sur la photo pour zoomer */ }
-
-        .photo-item:hover .legende-survol {
-            opacity: 1; }
-
-        /* Boutons ronds de navigation en haut */
-        .conteneur-boutons-ronds {
-            display: flex;
-            gap: 40px;
-            justify-content: center;
-            margin-bottom: 20px; }
+        body { font-family: "Montez", cursive; background-image: url('https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Bannie%CC%80re/Texturelabs_InkPaint_325S.jpg');text-align: center; padding: 20px 20px; margin-top: 0px; }
+        .menu-oiseaux { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 40px auto; max-width: 1050px; }
+        .btn-oiseau { font-family: "Montez", cursive; padding: 10px 20px; font-size: 25px; font-weight: bold; color: white; background-color: #1e1e1e; border: 2px double #ba8944; border-radius: 35px; cursor: pointer; transition: 0.3s; text-align: center; white-space: nowrap; }
+        .btn-oiseau:hover { background-color: #2a2a2a; border-color: #007bff; transform: scale(1.02); }
+        .bouton-accueil { display: inline-block; margin-bottom: 20px; text-decoration: none; color: #aaa; }
+        .bouton-accueil:hover { color: #fff; }
 
         .nav-bouton-rond {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 65px;
-            height: 65px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #a86b18, #613903);
-            border: 2px solid #fbae41;
-            color: white !important;
-            text-decoration: none;
-            font-size: 20px;
-            box-shadow: 0px 0px 10px 0px #d6cd9c;
-            transition: all 0.3s ease;
-            cursor: pointer; }
-
-        .nav-bouton-rond:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.7);
-            background: linear-gradient(135deg, #c58224, #7a4801); }
-
-        /* Pagination en bas */
-        .pagination {
-            grid-column: 1 / -1; 
-            width: 100%; 
-            text-align: center; 
-            margin: 40px auto; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            gap: 10px; }
-
-        .page-lien {
-            color: #E1C9A8; 
-            text-decoration: none; 
-            padding: 8px 14px; 
-            border: 1px solid #7A4801; 
-            border-radius: 5px; 
-            background: #111; }
-
-        .page-active {
-            color: white; 
-            text-decoration: none; 
-            padding: 8px 14px; 
-            border: 1px solid #7A4801; 
-            border-radius: 5px; 
-            background: linear-gradient(135deg, #a86b18, #613903); 
-            font-weight: bold; }
-
-        .page-desactive {
-            color: #666; 
-            text-decoration: none; 
-            padding: 8px 14px; 
-            border: 1px solid #442801; 
-            border-radius: 5px; 
-            background: #111; 
-            cursor: not-allowed; }
-    </style>
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%; /* Rend le bouton parfaitement rond */
+    background: linear-gradient(135deg, #a86b18, #613903); /* Ton dégradé marron/orange */
+    border: 2px solid #fbae41;
+    color: white !important;
+    text-decoration: none;
+    font-size: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); /* La jolie ombre portée */
+    transition: all 0.3s ease; /* Pour une animation fluide */
+    cursor: pointer;
+    box-shadow: 0px 0px 10px 0px #d6cd9c; }
+</style>
 </head>
 <body>
-     
-        <div class="conteneur-boutons-ronds" style="grid-column: 1 / -1;">
-            <!-- Bouton 1 : Retour à l'accueil général -->
-            <a href="../index.html" class="nav-bouton-rond" title="Retour à l'accueil général">🏠</a>   
-            <!-- Bouton 2 : Livre d'or (Avis) -->
-            <a href="../commentaires.html" class="nav-bouton-rond" title="Livre d'or" style="font-size: 13px; font-weight: bold;"> ✍️</a>
-            <!-- Bouton 3 : Retour aux destinations (Voyages) -->
-            <a href="../voyages/index.html" class="nav-bouton-rond" title="Retour aux destinations">✈️</a>
-        </div>
 
-         <h1 style="text-align: center; color: white; margin-bottom: 30px;">
-    🪰 Photos Macros
-    <span style="font-size: 20px; color: #E1C9A8; font-weight: normal; margin-left: 15px;">
-        (survolez pour la légende • cliquez pour agrandir) </span> </h1>
+     <div style="text-align: center; margin-bottom: 5px; margin-top: 25px;">
+        <a href="../index.html" style="display: inline-flex; align-items: center; gap: 8px; color: #E1C9A8; text-decoration: none; padding: 5px 15px; border: 1px solid #7A4801; border-radius: 20px; background: #111; font-weight: bold; box-shadow: 0px 0px 12px 1px #DFD187; font-size: 20px;"><i data-lucide="arrow-left"></i> 🏠 Retour à l'accueil</a>
+    </div>
 
-<div class="galerie">
-    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC08492-topaz-denoise-sharpen-lighting-color.jpeg" loading="lazy" alt="mouche à damier (Sarcophaga)"></div>
-    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC08468-topaz-denoise-sharpen-lighting-color.jpeg" loading="lazy" alt="trèfle rougeâtre (Trifolium rubens)"></div>
-    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC08478-topaz-denoise-sharpen-lighting-color-upscale-1.5x.jpeg" loading="lazy" alt="argiope frelon (Argiope bruennichi)"></div>
-    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC08481-topaz-sharpen-denoise-lighting-color-upscale-1.5x.jpeg" loading="lazy" alt=" millepertuis (genre Hypericum)"></div>
+    <h1>🦅 L'infiniment petit</h1>
 
-    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC08489-topaz-sharpen-denoise-lighting-color-upscale-1.5x.jpeg" loading="lazy" alt="mauve musquée (Malva moschata)"></div>
-    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC09472-Modifier.jpeg" loading="lazy" alt="épeire carrée (Araneus quadratus)"></div>
-    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC09008-Modifier.jpeg" loading="lazy" alt="coccinelle à sept points (Coccinella septempunctata)"></div>
-    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC08985-Modifier.jpeg" loading="lazy" alt="épeire carrée"></div>
-
-    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC06378_DxO.jpeg" loading="lazy" alt="coccinelle asiatique (Harmonia axyridis)"></div>
-    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC04891.jpeg" loading="lazy" alt="syrphe ceinturé (Episyrphus balteatus)"></div>
-    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC05526.jpeg" loading="lazy" alt="grande sauterelle verte femelle (Tettigonia viridissima)"></div>
-    <div class="photo-item"><img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Macros/DSC05542.jpeg" loading="lazy" alt="syrphe ceinturé"></div>
-</div>
-
-    <div class="pagination">  
-        <a class="page-desactive">&laquo;</a>
-        <a href="index.html" class="page-active">1</a>
-        <a class="page-desactive">&raquo;</a>
+    <div class="menu-photos-macros">
+        <!-- On va personnaliser tes boutons juste ici ! -->
+        <button class="btn-photos-macros" onclick="window.location.href='Fleurs.html'">💮 Fleurs</button>
+        <button class="btn-photos-macros" onclick="window.location.href='Insectes.html'">🐞 Insectes</button>
+       <button class="btn-photos-macros" onclick="window.location.href='Papillons.html'">🦋 Papillons</button>
+    
     </div>
     
-     <!-- Appel du fichier externe zoom.js (gère le survol, le zoom, les flèches et le clavier) -->
+    <!-- MODULE DÉCORATION D'ÉMILE -->
+        <!-- MODULE DÉCORATION D'ÉMILE - VERSION CINÉMA -->
+    <div style="width: 100%; max-width: 900px; margin: 30px auto; text-align: center;">
+        <img src="https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Martins%20pe%CC%82cheurs/DSC06227.jpeg" alt="Décoration Oiseaux" style="width: 100%; height: 420px; object-fit: cover; object-position: center; border-radius: 12px; border: 3px double #7A4801; box-shadow: 0 4px 6px rgba(0,0,0,0.3); padding: 10px; box-sizing: border-box;">
+    </div>
+
+    <!-- Appel du fichier externe zoom.js (2 niveaux) -->
     <script src="../zoom.js"></script>
 
     <!-- Vos scripts Lucide conservés -->
