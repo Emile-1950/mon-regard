@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>L'infiniment petit - Mon Portfolio</title>
+
+    <style>
+         @import url('https://fonts.googleapis.com/css2?family=Montez&display=swap');
+     
+        .montez-regular {
+            font-family: "Montez", cursive;
+            font-weight: 400;
+            font-style: normal; }
+
+            body { 
+            font-family: "Montez", cursive; 
+            background-image: url('https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Bannie%CC%80re/Fond%20papy.jpeg');
+            background-size: cover;
+            background-position: center bottom;
+            background-repeat: no-repeat;
+            height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center; 
+            color: white;
+            overflow: hidden; }
+
+
+        .menu-photos-macros { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 25px; 
+            margin: 40px auto; 
+            max-width: 850px; }
+
+        .btn-Photos-Macros { 
+            font-family: "Montez", cursive; 
+            padding: 5px 20px; 
+            font-size: 25px; 
+            font-weight: bold; 
+            color: white; 
+            background-color: #1e1e1e; 
+            border: 2px double #ba8944; 
+            border-radius: 35px; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            text-align: center; 
+            white-space: nowrap; 
+            margin:20px; }
+
+        .btn-Photos-Macros:hover { 
+            background-color: #2a2a2a; 
+            border-color: #007bff; 
+            transform: scale(1.02); }
+    </style>
+</head>
+<body>
+
+    <div style="text-align: center; margin-bottom: 5px; margin-top: 25px;">
+        <a href="../index.html" style="display: inline-flex; align-items: center; gap: 8px; color: #E1C9A8; text-decoration: none; padding: 5px 15px; border: 1px solid #7A4801; border-radius: 20px; background: #111; font-weight: bold; box-shadow: 0px 0px 12px 1px #DFD187; font-size: 20px;">🏠 Retour à l'accueil</a>
+    </div>
+
+    <h1>🔍 L'infiniment petit</h1>
+
+    <div class="menu-photos-macros">
+        <button class="btn-Paysages" onclick="window.location.href='../Fleurs/index.html'">🌸 Fleurs</button>
+        <button class="btn-Paysages" onclick="window.location.href='../Insectes/index.html'">🐝 Insectes</button>
+        <button class="btn-Paysages" onclick="window.location.href='../Papillons/index.html'">🦋 Papillons</button>
+    </div>
+
+    <script src="../zoom.js"></script>
+</body>
+</html>
