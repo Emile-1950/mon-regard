@@ -2,17 +2,18 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>🌄 Paysagess 4 saisons </title>
+    <title>🌄 Paysages - 4 saisons</title>
 
     <style>
-         @import url('https://fonts.googleapis.com/css2?family=Montez&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Montez&display=swap');
      
         .montez-regular {
             font-family: "Montez", cursive;
             font-weight: 400;
-            font-style: normal; }
+            font-style: normal;
+        }
 
-            body { 
+        body { 
             font-family: "Montez", cursive; 
             background-image: url('https://filedn.eu/lOR6k51X5UUSXzy7hr2EvS4/Bannie%CC%80re/Fond%20papy.jpeg');
             background-size: cover;
@@ -24,20 +25,21 @@
             box-sizing: border-box;
             text-align: center; 
             color: white;
-            overflow: hidden; }
-
+            overflow: hidden;
+        }
 
         .menu-photos-paysages { 
             display: grid; 
-            grid-template-columns: repeat(3, 1fr); 
+            grid-template-columns: repeat(2, 1fr); 
             gap: 25px; 
             margin: 40px auto; 
-            max-width: 850px; }
+            max-width: 650px;
+        }
 
-        .btn-Photos-Paysagess { 
+        .btn-Photos-Paysages { 
             font-family: "Montez", cursive; 
-            padding: 5px 20px; 
-            font-size: 25px; 
+            padding: 8px 25px; 
+            font-size: 28px; 
             font-weight: bold; 
             color: white; 
             background-color: #1e1e1e; 
@@ -47,12 +49,13 @@
             transition: 0.3s; 
             text-align: center; 
             white-space: nowrap; 
-            margin:20px; }
+        }
 
         .btn-Photos-Paysages:hover { 
             background-color: #2a2a2a; 
             border-color: #007bff; 
-            transform: scale(1.02); }
+            transform: scale(1.02);
+        }
     </style>
 </head>
 <body>
@@ -61,15 +64,14 @@
         <a href="../index.html" style="display: inline-flex; align-items: center; gap: 8px; color: #E1C9A8; text-decoration: none; padding: 5px 15px; border: 1px solid #7A4801; border-radius: 20px; background: #111; font-weight: bold; box-shadow: 0px 0px 12px 1px #DFD187; font-size: 20px;">🏠 Retour à l'accueil</a>
     </div>
 
-    <h1>🔍 Les 4 saisons</h1>
+    <h1>🌄 Les 4 saisons</h1>
 
-    <div class="menu-photos-macros">
-    <button class="btn-Paysages" onclick="window.location.href='../Paysages-printemps/index.html'">🌱 Printemps</button>
-    <button class="btn-Paysages" onclick="window.location.href='../Paysages-ete/index.html'">☀️ Été</button>
-    <button class="btn-Paysages" onclick="window.location.href='../Paysages-automne/index.html'">🍂 Automne</button>
-    <button class="btn-Paysages" onclick="window.location.href='../Paysages-hiver/index.html'">⛄ Hiver</button>
-</div>
-
+    <div class="menu-photos-paysages">
+        <button class="btn-Photos-Paysages" onclick="window.location.href='../Paysages-printemps/index.html'">🌱 Printemps</button>
+        <button class="btn-Photos-Paysages" onclick="window.location.href='../Paysages-ete/index.html'">☀️ Été</button>
+        <button class="btn-Photos-Paysages" onclick="window.location.href='../Paysages-automne/index.html'">🍂 Automne</button>
+        <button class="btn-Photos-Paysages" onclick="window.location.href='../Paysages-hiver/index.html'">⛄ Hiver</button>
+    </div>
 
     <script src="../zoom.js"></script>
 </body>
